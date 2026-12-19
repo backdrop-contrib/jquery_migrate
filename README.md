@@ -1,27 +1,32 @@
 # jQuery Migrate Helper
 
-Bundles [jQuery Migrate](https://github.com/jquery/jquery-migrate), a tool
-to debug and fix compatibility problems with newer jQuery versions in legacy
+Bundles [jQuery Migrate](https://github.com/jquery/jquery-migrate), a helper
+tool to debug and fix compatibility problems with newer jQuery versions in legacy
 projects.
 
-This module's supposed to be used by Backdrop CMS module maintainers to
-identify problems in their modules.
+Those libraries ship in two variants:
 
-See also: https://github.com/backdrop/backdrop-issues/issues/6404
+- The minified version to silently workaround compatibility problems
+- The un-minified version to nag into the browser console
 
-Note that in its current state, this is a dev module only and is not
-supposed to be turned on on production sites.
-It potentially nags a lot into the browser console.
+Backdrop core currently provides 3 different major versions of jQuery (1.x,
+3.x and 4.x).
+
+However, jQuery 1.x is no longer officially supported and deprecated in
+Backdrop core.
 
 ## What jquery-migrate can do for you
 
-If you maintain a module with legacy code, and you're not sure, if it will
-work with the upcoming jQuery 4 version, install this module on your dev
-instance, make sure you switch to jQuery v3
-(on admin/config/development/jquery) and click through what your module provides.
+### Maintainers
 
-While doing that, keep an eye on the browser console. jQuery migrate will
-provide helpful log info like for example `JQMIGRATE: jQuery.fn.bind() is
+If you maintain a module with legacy code, and you're not sure, if it works with
+3.x or 4.x, install this module on your dev instance, disable JavaScript
+aggregaion on admin/config/development/performance, and make sure you switch to
+jQuery v3 (or v4) on admin/config/development/jquery.
+Then click through what your module provides and have a close look on any
+deprecated nagging in the browser console.
+
+jQuery migrate will provide helpful logging like for example `JQMIGRATE: jQuery.fn.bind() is
 deprecated` or `JQMIGRATE: jQuery.isFunction() is deprecated`.
 The console trace will help you to find, where those deprecated functions are
 used.
@@ -29,9 +34,24 @@ used.
 Additional info about what to do to fix it can be found in the official
 [jQuery API documentation](https://api.jquery.com/category/deprecated/)
 
+### Site owners
+
+If you're a site owner and use a module, that doesn't seem ready, yet, but
+you prefer to use a more recent and supported version:
+Enable the newer jQuery version on admin/config/development/jquery and
+*disable* jQuery migrate *logging* on admin/config/development/jquery-migrate.
+In that case, there's no nagging in console, the library will just silenty
+workaround any problems.
+
+However, if it's about a contrib project, it's highly recommended to report such
+problems in the module's issue queue. The project's maintainer might not be
+aware of the problem.
+
 ## Installation
 
 - Install this module using the official [Backdrop CMS instructions](https://docs.backdropcms.org/documentation/extend-with-modules)
+
+If you haven't, yet, switch to the newer jQuery version on admin/config/development/jquery
 
 ## Issues
 
