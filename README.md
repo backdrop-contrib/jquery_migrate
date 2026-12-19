@@ -21,7 +21,7 @@ Backdrop core.
 
 If you maintain a module with legacy code, and you're not sure, if it works with
 3.x or 4.x, install this module on your dev instance, disable JavaScript
-aggregaion on admin/config/development/performance, and make sure you switch to
+aggregation on admin/config/development/performance, and make sure you switch to
 jQuery v3 (or v4) on admin/config/development/jquery.
 Then click through what your module provides and have a close look on any
 deprecated nagging in the browser console.
